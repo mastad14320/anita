@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="shortcut icon" href="logo.svg" />
+  <meta name="theme-color" content="#17151a" />
+  <title>Anita Boutique | Handbags &amp; Accessories</title>
+  <style>
+    :root {
+      --primary: #17151a;
+      --accent: #c45b78;
+      --accent-soft: #f8edf1;
+      --bg: #faf8f9;
+      --card: #ffffff;
+      --text: #272329;
+      --muted: #77717a;
+      --border: #ece6e9;
+      --whatsapp: #1fa855;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand h1 {
+      color: var(--primary);
+      font-size: 1.12rem;
+      letter-spacing: 1.1px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 10px;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 2px;
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .cart-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      border-radius: 20px;
+      padding: 8px 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      min-width: 21px;
+      border-radius: 12px;
+      padding: 2px 6px;
+      background: var(--accent);
+      text-align: center;
+      font-size: 0.7rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 155px;
+      min-height: 210px;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f9eef2, #fff);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-copy {
+      padding: 24px 20px;
+    }
+
+    .hero h2 {
+      max-width: 360px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 7vw, 2.4rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      max-width: 440px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .hero-image {
+      height: 210px;
+      background-image: linear-gradient(90deg, #f9eef2 0%, transparent 28%), url("1.jpg");
+      background-position: 50% 62%;
+      background-size: cover;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow-x: auto;
+      padding: 16px 12px 8px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 13px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 12px 34px;
+    }
+
+    .card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+    }
+
+    .card.sold-out { opacity: 0.72; }
+
+    .img-wrap {
+      position: relative;
+      height: clamp(180px, 43vw, 290px);
+      overflow: hidden;
+      background: #f2eef0;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      border-radius: 4px;
+      padding: 3px 7px;
+      background: rgba(23, 21, 26, 0.82);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+
+    .sold-out-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(23, 21, 26, 0.5);
+    }
+
+    .sold-out-pill {
+      border: 1px solid #fecaca;
+      border-radius: 4px;
+      padding: 5px 10px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      display: flex;
+      min-height: 150px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+    }
+
+    .card-title {
+      min-height: 34px;
+      margin-bottom: 3px;
+      font-size: 0.86rem;
+      line-height: 1.25;
+    }
+
+    .card-meta {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      line-height: 1.35;
+    }
+
+    .card-price {
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.78rem;
+    }
+
+    select { padding: 8px 5px; }
+    input { padding: 10px; }
+
+    .add-btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 7px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:disabled {
+      background: #aaa4a8;
+      cursor: not-allowed;
+    }
+
+    footer {
+      margin-top: auto;
+      background: var(--primary);
+      color: #eee9ed;
+      padding-bottom: 62px;
+    }
+
+    .footer-delivery {
+      border-bottom: 1px solid #302c33;
+      padding: 9px 12px;
+      color: #f3c5d2;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 18px;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 8px;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      color: #bab3bd;
+      font-size: 0.78rem;
+      line-height: 1.65;
+      list-style: none;
+    }
+
+    .footer-col a {
+      color: #eee9ed;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #302c33;
+      padding: 13px 12px;
+      color: #948d98;
+      text-align: center;
+      font-size: 0.72rem;
+    }
+
+    .sticky-wa {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 90;
+      border-radius: 30px;
+      padding: 10px 15px;
+      background: var(--whatsapp);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      justify-content: flex-end;
+      background: rgba(23, 21, 26, 0.55);
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .close-btn {
+      border: 0;
+      background: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      min-height: 90px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 0.82rem;
+    }
+
+    .cart-thumb {
+      width: 50px;
+      height: 58px;
+      flex: 0 0 50px;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .cart-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-info { flex: 1; }
+
+    .remove-item {
+      border: 0;
+      background: none;
+      color: #dc2626;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .checkout-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .form-group { margin-bottom: 9px; }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0 12px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .whatsapp-checkout {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--whatsapp);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (min-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr 310px;
+        min-height: 260px;
+        max-width: none;
+      }
+
+      .hero-copy { padding: 34px 40px; }
+      .hero-image { height: 260px; }
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding-inline: 20px;
+      }
+      .card-body { padding: 14px; }
+      .img-wrap { height: clamp(220px, 28vw, 320px); }
+      .controls { grid-template-columns: 0.8fr 1.2fr; }
+    }
+
+    @media (min-width: 1100px) {
+      header {
+        padding-inline: max(24px, calc((100% - 1200px) / 2));
+      }
+
+      .hero {
+        grid-template-columns: minmax(420px, 1fr) minmax(380px, 42%);
+      }
+
+      .hero-copy {
+        max-width: 620px;
+        justify-self: end;
+        width: 100%;
+      }
+
+      .hero-image {
+        height: 300px;
+        background-position: center 58%;
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        padding-top: 18px;
+        padding-bottom: 42px;
+      }
+
+      .card-body { min-height: 165px; }
+      .card-title { font-size: 0.95rem; }
+      .card-meta { font-size: 0.76rem; }
+      .card-price { font-size: 1rem; }
+      .img-wrap { height: 270px; }
+    }
+
+    @media (max-width: 340px) {
+      .hero { grid-template-columns: 1fr 120px; }
+      .hero-copy { padding-inline: 12px; }
+      .grid { gap: 7px; padding-inline: 7px; }
+      .card-body { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="brand-logo" src="logo.svg" alt="Anita Boutique logo" />
+      <div>
+        <h1>ANITA BOUTIQUE</h1>
+        <span>Handbags &amp; Accessories</span>
+      </div>
+    </div>
+    <button class="cart-btn" type="button" onclick="toggleCart()" aria-label="Open shopping cart">
+      Cart <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h2>Style you can carry</h2>
+      <p>Discover chic handbags selected for everyday elegance, workdays, dinners, and weekends.</p>
+    </div>
+    <div class="hero-image" role="img" aria-label="Pink structured handbag"></div>
+  </section>
+
+  <div class="filters" aria-label="Product categories">
+    <button class="filter-btn active" type="button" onclick="filterProducts('All', this)">All Bags</button>
+    <button class="filter-btn" type="button" onclick="filterProducts('Shoulder', this)">Shoulder Bags</button>
+    <button class="filter-btn" type="button" onclick="filterProducts('Top Handle', this)">Top Handle</button>
+    <button class="filter-btn" type="button" onclick="filterProducts('Crossbody', this)">Crossbody</button>
+  </div>
+
+  <main class="grid" id="product-grid"></main>
+
+  <footer>
+    <div class="footer-delivery">Mbale delivery &bull; In-store pickup &bull; Countrywide courier</div>
+    <div class="footer-main">
+      <div class="footer-col">
+        <h3>ANITA BOUTIQUE</h3>
+        <p>Modern handbags and accessories selected for everyday style.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Visit Us</h3>
+        <ul>
+          <li>Mbale, Uganda</li>
+          <li>Mon - Sat: 9:00 AM - 8:00 PM</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Order</h3>
+        <ul>
+          <li><a href="https://wa.me/256789352778" target="_blank" rel="noopener">WhatsApp: +256 789 352778</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Anita Boutique. All rights reserved.</div>
+  </footer>
+
+  <a class="sticky-wa" href="https://wa.me/256789352778?text=Hello%20Anita%20Boutique!%20I%20have%20a%20question%20about%20your%20bags." target="_blank" rel="noopener">
+    Chat with Us
+  </a>
+
+  <div class="modal-overlay" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2 id="cart-title" style="font-size:1rem;">Your Bag Selection</h2>
+        <button class="close-btn" type="button" onclick="toggleCart()" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="checkout-box">
+        <div class="form-group">
+          <label for="cust-name">Your Name</label>
+          <input type="text" id="cust-name" placeholder="e.g. Sarah Namukasa" />
+        </div>
+        <div class="form-group">
+          <label for="delivery-zone">Delivery Option</label>
+          <select id="delivery-zone" onchange="renderCart()">
+            <option value="0">In-store pickup - Mbale (Free)</option>
+            <option value="5000">Mbale town delivery (+UGX 5,000)</option>
+            <option value="10000">Mbale district delivery (+UGX 10,000)</option>
+            <option value="15000">Countrywide courier (+UGX 15,000)</option>
+          </select>
+        </div>
+        <div class="total-row">
+          <span>Total (UGX):</span>
+          <span id="cart-total">0</span>
+        </div>
+        <button class="whatsapp-checkout" type="button" onclick="sendWhatsAppOrder()">Order via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Pink Arc Shoulder Bag", category: "Shoulder", price: 85000, detail: "Structured finish", options: ["Pink", "Blush"], image: "1.jpg", badge: "New Arrival", inStock: true },
+      { id: 2, name: "Ruby Lock Top Handle", category: "Top Handle", price: 115000, detail: "Smooth leather-look", options: ["Ruby Red", "Classic Red"], image: "2.jpg", badge: "Bestseller", inStock: true },
+      { id: 3, name: "Petal Flora Handbag", category: "Shoulder", price: 95000, detail: "Printed statement bag", options: ["Floral Pink", "Floral Cream"], image: "3.jpg", badge: "Limited", inStock: true },
+      { id: 4, name: "Coral Woven Top Handle", category: "Top Handle", price: 105000, detail: "Woven texture", options: ["Coral", "Orange"], image: "4.jpg", badge: "Trending", inStock: true },
+      { id: 5, name: "Noir Quilted Crossbody", category: "Crossbody", price: 125000, detail: "Chain shoulder strap", options: ["Black", "Midnight"], image: "5.jpg", badge: "Evening Edit", inStock: true },
+      { id: 6, name: "Rose Chain Shoulder Bag", category: "Shoulder", price: 78000, detail: "Compact smart bag", options: ["Rose Pink", "Soft Lilac"], image: "6.jpg", badge: "Hot Pick", inStock: true },
+      { id: 7, name: "Slate Mini Top Handle", category: "Top Handle", price: 88000, detail: "Metallic edge details", options: ["Slate", "Silver"], image: "7.jpg", badge: "New Arrival", inStock: true }
+    ];
+
+    let cart = [];
+    let currentFilter = "All";
+
+    function formatUGX(amount) {
+      return "UGX " + amount.toLocaleString("en-UG");
+    }
+
+    function renderProducts(filter = "All") {
+      currentFilter = filter;
+      const grid = document.getElementById("product-grid");
+      const filtered = filter === "All" ? products : products.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(p => {
+        const options = p.options.map(option => `<option value="${option}">${option}</option>`).join("");
+        const soldOut = !p.inStock
+          ? `<div class="sold-out-overlay"><span class="sold-out-pill">Sold Out</span></div>`
+          : "";
+
+        return `
+          <article class="card ${!p.inStock ? "sold-out" : ""}">
+            <div class="img-wrap">
+              <span class="tag">${p.badge}</span>
+              ${soldOut}
+              <img src="${p.image}" alt="${p.name}" />
+            </div>
+            <div class="card-body">
+              <div>
+                <h2 class="card-title">${p.name}</h2>
+                <p class="card-meta">${p.detail}</p>
+                <p class="card-price">${formatUGX(p.price)}</p>
+              </div>
+              <div class="controls">
+                <select id="option-${p.id}" ${!p.inStock ? "disabled" : ""} aria-label="Choose color for ${p.name}">
+                  ${options}
+                </select>
+                <button class="add-btn" type="button" onclick="addToCart(${p.id})" ${!p.inStock ? "disabled" : ""}>
+                  ${p.inStock ? "+ Add" : "Sold Out"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterProducts(category, button) {
+      document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+      button.classList.add("active");
+      renderProducts(category);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product || !product.inStock) return;
+
+      const option = document.getElementById(`option-${id}`).value;
+      const existing = cart.find(item => item.id === id && item.option === option);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, option, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function getGrandTotal() {
+      const deliveryFee = parseInt(document.getElementById("delivery-zone").value, 10);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      return subtotal + deliveryFee;
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); font-size: 0.88rem;">Your bag selection is empty.</p>`;
+        document.getElementById("cart-total").textContent = formatUGX(0);
+        return;
+      }
+
+      container.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+          <div class="cart-thumb"><img src="${item.image}" alt="${item.name}" /></div>
+          <div class="cart-item-info">
+            <strong>${item.name}</strong><br/>
+            <small style="color: var(--muted);">${item.option} &bull; Qty: ${item.qty}</small><br/>
+            <button class="remove-item" type="button" onclick="removeFromCart(${index})">Remove</button>
+          </div>
+          <strong>${formatUGX(item.price * item.qty)}</strong>
+        </div>
+      `).join("");
+
+      document.getElementById("cart-total").textContent = formatUGX(getGrandTotal());
+    }
+
+    function toggleCart() {
+      renderCart();
+      document.getElementById("cart-modal").classList.toggle("open");
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert("Please add at least one bag to your selection first.");
+        return;
+      }
+
+      const name = document.getElementById("cust-name").value.trim() || "Customer";
+      const deliverySelect = document.getElementById("delivery-zone");
+      const deliveryText = deliverySelect.options[deliverySelect.selectedIndex].text;
+      const orderLines = cart.map((item, index) =>
+        `${index + 1}. ${item.name} (${item.option}) x${item.qty} - ${formatUGX(item.price * item.qty)}`
+      ).join("\n");
+
+      const message =
+        `Hello Anita Boutique! I would like to place an order:\n\n` +
+        `*Customer:* ${name}\n*Bags:*\n${orderLines}\n\n` +
+        `*Delivery:* ${deliveryText}\n*Total Estimate:* ${formatUGX(getGrandTotal())}\n\n` +
+        `Please confirm availability.`;
+
+      window.open(`https://wa.me/256789352778?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>

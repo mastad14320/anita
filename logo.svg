@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="36" fill="#17151a"/>
+  <circle cx="90" cy="90" r="67" fill="none" stroke="#c45b78" stroke-width="5"/>
+  <path d="M55 118V66h70v52" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M72 66c0-17 36-17 36 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="90" cy="91" r="8" fill="#c45b78"/>
+  <text x="90" y="153" fill="#fff" text-anchor="middle" font-family="Georgia, serif" font-size="20" letter-spacing="4">ANITA</text>
+</svg>
